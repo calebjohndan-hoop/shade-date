@@ -116,10 +116,10 @@
   }
   const TA = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே"];
   function finder() {
-    const t = parseFloat($("temp").value), dep = parseFloat($("depth").value) / 100, d = $("when").value, big = $("big"), rule = $("rule"), gap = $("gap"), body = document.querySelector("#cmp tbody");
+    const t = parseFloat($("temp").value), dep = parseFloat($("depth").value) / 100, d = $("when").value, big = $("big"), rule = $("rule"), gap = $("gap"), span = $("span"), edge = $("edge"), spots = Math.round(parseFloat($("spots").value)), body = document.querySelector("#cmp tbody");
     const day = d ? Math.round((Date.parse(d + "T00:00Z") - START) / DAY) - JAN1 : NaN; $("goalOut").textContent = $("goal").value + "%";
-    const bad = !(t >= 20 && t <= 42) ? "Enter a sand temperature between 20 and 42 °C." : !(dep >= 0.2 && dep <= 0.8) ? "Enter a depth between 20 and 80 cm." : !(day >= 0 && day <= 150) ? "Choose a date between 1 January and 31 May 2027." : "";
-    if (bad) { gap.textContent = ""; big.textContent = "Check the reading"; $("ta").textContent = ""; rule.textContent = bad; body.replaceChildren(); return; }
+    const bad = !(t >= 20 && t <= 42) ? "Enter a sand temperature between 20 and 42 °C." : !(dep >= 0.2 && dep <= 0.8) ? "Enter a depth between 20 and 80 cm." : !(day >= 0 && day <= 150) ? "Choose a date between 1 January and 31 May 2027." : !(spots >= 1 && spots <= 20) ? "Enter how many spots you averaged, 1 to 20." : "";
+    if (bad) { gap.textContent = ""; big.textContent = "Check the reading"; $("ta").textContent = ""; span.textContent = ""; edge.hidden = true; rule.textContent = bad; body.replaceChildren(); return; }
     const under = +$("under").value, S = runs(under, under ? JAN1 + Math.max(0, day - 14) : 1e9), exp = mean(S.map(s => R.atDepth(s, JAN1 + day, dep))), off = Math.max(-2, Math.min(4, t - exp));
     const shade = +$("cloth").value, goal = +$("goal").value, a = find(shade, off, goal), pc = Math.round(shade * 100);
     gap.textContent = `Your sand reads ${Math.abs(t - exp) < 0.05 ? "the same as" : Math.abs(t - exp).toFixed(1) + " °C " + (t > exp ? "hotter than" : "cooler than")} the model expects on that day (${exp.toFixed(1)} °C).`;
@@ -127,7 +127,10 @@
     if (a.kind === "late") { big.textContent = "Cover each nest on day 40"; rule.textContent = `Your sand is cool enough that ${pc}% cloth before a nest’s day 40 would push the season below ${goal}% female. After day 40 it only takes away heat.`; ta = "ஒவ்வொரு கூட்டையும் 40-ஆம் நாளில் நிழல் வலையால் மூடவும்."; now = "Cloth at nest day 40"; }
     else if (a.kind === "weak") { big.textContent = "1 January, and it won’t be enough"; rule.textContent = `Even from the first day, ${pc}% cloth leaves the season at about ${Math.round(a.at.female)}% female. ${shade < 0.7 ? "Try denser cloth, or" : "Ask a turtle biologist about"} watering the shaded sand: in a Costa Rican trial, shade with water cooled sand by about 4 °C at 45 cm, against about 2 °C for shade alone.`; ta = "ஜனவரி 1 முதல் நிழல் வலை போடவும். இது மட்டும் போதாது."; now = `${pc}% cloth from 1 January`; }
     else { const nm = when(a.start); big.textContent = `Cloth up on ${nm}`; rule.textContent = a.start > 40 ? "If a nest reaches its 40th day before then, cover that nest on day 40. Its sex is already set, and the cloth protects it through the hottest weeks." : "Keep it up until the last nest hatches."; const dd = new Date(START + (JAN1 + a.start) * DAY); ta = `நிழல் வலை போட வேண்டிய நாள்: ${TA[dd.getUTCMonth()]} ${dd.getUTCDate()}`; now = `${pc}% cloth from ${nm}`; }
-    $("ta").textContent = ta;
+    $("ta").textContent = ta; edge.hidden = false;
+    // Spots on one beach differ by about 0.69 °C (31 Rushikulya nests), so the average of n spots is uncertain by 0.69 / sqrt(n).
+    const se = RES.thermometer_spots.scatter_within_year / Math.sqrt(spots), end = o => { const x = find(shade, Math.max(-2, Math.min(4, o)), goal); return x.kind === "late" ? "day 40 of each nest" : when(x.start); }, e1 = end(off + se), e2 = end(off - se);
+    span.textContent = e1 === e2 ? "" : `Likely range: ${e1} to ${e2}. Sand differs from spot to spot, and ${spots === 1 ? "one spot leaves" : spots + " spots leave"} about ${se.toFixed(1)} °C of doubt.${spots < 3 ? " Use three or more." : ""}`;
     const usual = plan(shade, 45, off), rows = [["No cloth", a.none], [`${pc}% cloth from 15 February`, usual], [now, a.at, 1]];
     body.replaceChildren(...rows.map(([n, v, c]) => { const tr = document.createElement("tr"); if (c) tr.className = "now"; const th = document.createElement("th"); th.scope = "row"; th.textContent = n; tr.append(th); for (const x of [v.female, v.hot]) { const td = document.createElement("td"); td.textContent = Math.round(x) + "%"; tr.append(td); } return tr; }));
     slide(off, shade, a.kind === "ok" && goal === 71 ? a.start : null);
@@ -160,6 +163,16 @@
     { const x = v => 56 + (v - 28.5) / 4.7 * 292, y = v => 284 - v * 250, s = $("f2"); frame(s, W, H, x, y, [29, 30, 31, 32, 33].map(v => [v, v]), pct, "Nest temperature that year (°C)", "Female"); s.querySelectorAll('text[text-anchor=end]').forEach(t => t.setAttribute("x", 44)); s.querySelectorAll("line").forEach(l => l.setAttribute("x1", 50)); let d = ""; for (let t = 28.6; t <= 33.2; t += .1) d += (d ? "L" : "M") + x(t).toFixed(1) + " " + y(R.female(t)).toFixed(1); s.append(el("path", { d, fill: "none", stroke: INK, "stroke-width": 2.5 })); RES.sex_curve.points.forEach((p, i) => { s.append(el("circle", { cx: x(p[0]), cy: y(p[1]), r: 6, fill: HOT, stroke: "#fff" })); const yr = RES.sex_curve.years[i], left = [2015, 2014, 2020].includes(yr), up = yr === 2015; s.append(el("text", { x: x(p[0]) + (yr === 2015 ? 10 : left ? -10 : 10), y: y(p[1]) + (yr === 2011 ? -5 : yr === 2015 ? 4 : yr === 2020 ? -8 : 5), "text-anchor": left && yr !== 2015 ? "end" : "start", "font-size": 13, fill: INK }, yr)); }); }
     { const x = v => 56 + v * 280, y = v => 284 - v * 250, s = $("f3"); frame(s, W, H, x, y, pct, pct, "Predicted from weather alone, female", "Sexed, female"); s.querySelectorAll('text[text-anchor=end]').forEach(t => t.setAttribute("x", 44)); s.append(el("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: INK, "stroke-dasharray": "5 4" })); for (const r of RES.weather_only_sex_test.rows) { s.append(el("rect", { x: x(r[1]) - 5, y: y(r[2]) - 5, width: 10, height: 10, fill: SOFT, stroke: "#fff" })); const lf = [2012, 2020, 2018].includes(r[0]); s.append(el("text", { x: x(r[1]) + (lf ? -9 : 9), y: y(r[2]) + 5, "text-anchor": lf ? "end" : "start", "font-size": 13, fill: INK }, r[0])); } }
   }
-  function boot() { layout(); solve(); draw(); say(); charts(); finder(); }
+  function trials() {
+    const W = 470, H = 400, s = $("f4"), x = v => 52 + v / 2 * 400, y = v => 350 - v / 2 * 318, t = [0, .5, 1, 1.5, 2].map(v => [v, v]);
+    frame(s, W, H, x, y, t, t, "Cooling the model predicts (°C)", "Cooling measured (°C)"); s.append(el("line", { x1: x(0), y1: y(0), x2: x(2), y2: y(2), stroke: INK, "stroke-dasharray": "5 4" }));
+    for (const r of RES.cloth_trials.rows) { const X = x(r.predicted), Y = y(r.measured);
+      if (r.site === "playa_grande") s.append(el("circle", { cx: X, cy: Y, r: 6, fill: COOL, "fill-opacity": .8, stroke: "#fff" }));
+      else if (r.site === "ascension") s.append(el("rect", { x: X - 6, y: Y - 6, width: 12, height: 12, fill: NET, stroke: "#fff" }));
+      else s.append(el("path", { d: `M${X} ${Y - 9}l9 9-9 9-9-9z`, fill: HOT, stroke: "#fff" })); }
+    const lab = (X, Y, c, m, a) => s.append(el("text", { x: X, y: Y, "font-size": 15, "font-weight": 650, fill: c, "text-anchor": a || "start" }, m));
+    lab(x(.53), y(1.9) + 5, HOT, "Queensland"); lab(x(1.02), y(.72), COOL, "Costa Rica"); lab(x(.9), y(.45), NET, "Ascension Island");
+  }
+  function boot() { layout(); solve(); draw(); say(); charts(); trials(); finder(); }
   boot(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); draw(); });
 })();

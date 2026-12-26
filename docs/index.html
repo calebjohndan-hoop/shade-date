@@ -48,12 +48,18 @@
     </div>
   </section>
 
+  <section id="answer" class="wrap qa">
+    <h2>When should a turtle hatchery put up its shade cloth?</h2>
+    <p class="lead">After the sex of the nest is set. In sand like Odisha’s, that means 15 March, or a nest’s 40th day if that comes first. Compared with 50% cloth from 15 February, the season goes from 46% to 63% female, and overheated nests only rise from 6% to 9%. Each extra degree in the sand moves the date about a month earlier, so measure your own sand first.</p>
+  </section>
+
   <section id="date" class="wrap band">
     <h2>Get a date for your hatchery</h2>
-    <p>Bury a thermometer at nest depth in plain sand, away from eggs. Read it at about the same time for a few days and enter the average.</p>
+    <p>Bury thermometers at nest depth in three spots of plain sand, away from eggs. Read them at about the same time for a few days and enter the average. I checked this with 31 logged nests standing in for thermometers. Correcting from one made the model slightly worse, and correcting from three made it better.</p>
     <div class="two">
       <form id="probe" class="form">
         <div class="row"><label for="temp">Sand temperature (°C)</label><input id="temp" type="number" inputmode="decimal" min="20" max="42" step="0.1" value="30.0"></div>
+        <div class="row"><label for="spots">Spots averaged</label><input id="spots" type="number" inputmode="numeric" min="1" max="20" step="1" value="3"></div>
         <div class="row"><label for="depth">Depth (cm)</label><input id="depth" type="number" inputmode="numeric" min="20" max="80" step="1" value="45"></div>
         <div class="row"><label for="when">Date read</label><input id="when" type="date" min="2027-01-01" max="2027-05-31" value="2027-02-15"></div>
         <div class="row"><label for="under">Cloth above it for the last 2 weeks</label><select id="under"><option value="0">No</option><option value="0.3">Yes, 30%</option><option value="0.5">Yes, 50%</option><option value="0.7">Yes, 70%</option></select></div>
@@ -65,7 +71,9 @@
         <p id="gap" class="gap"></p>
         <p id="big" class="big"></p>
         <p id="ta" class="ta" lang="ta"></p>
+        <p id="span" class="span"></p>
         <p id="rule"></p>
+        <p id="edge" class="edge">Let the cloth reach at least 1 m past the outer nests. A nest right under its edge gets only half the cooling.</p>
         <table id="cmp"><caption>Average over 19 past Chennai seasons, nests laid 1 January to 26 March</caption><thead><tr><th scope="col">Plan</th><th scope="col">Female</th><th scope="col">Nests overheated</th></tr></thead><tbody></tbody></table>
         <button id="print" type="button">Print this plan</button>
       </div>
@@ -78,7 +86,7 @@
     <h2>Why the date matters</h2>
     <div class="cols">
       <p>An olive ridley’s sex is not in its genes. It is set by the nest’s temperature in the middle third of incubation, roughly days 20 to 40 in Chennai. Around 30 °C gives a mix. Hotter gives females, cooler gives males.</p>
-      <p>Cloth put up before day 20 cools the nest while sex is being set, so it makes more males. Cloth put up after day 40 cools the nest just as well for the hottest last weeks, when the eggs also heat themselves, and leaves the sex alone.</p>
+      <p>Cloth put up before day 20 cools the nest while sex is being set, so it makes more males. Cloth put up after day 40 cools the nest just as well for the hottest last weeks, when the eggs also heat themselves, and leaves the sex alone. A 2020 trial in Costa Rica reached the same advice: shade only in the last third, once sex is settled.</p>
       <p>If the sand behaves like Odisha’s, moving 50% cloth from 15 February to 15 March takes the season from 46% to 63% female, and overheated nests only go from 6% to 9%. With no cloth, 67% overheat.</p>
     </div>
   </section>
@@ -90,11 +98,21 @@
       <figure><svg id="f2" viewBox="0 0 360 330" role="img" aria-label="Share of females against nest temperature for nine years"></svg><figcaption><b>Nine years of sexed hatchlings, same beach.</b> The curve turns nest temperature into female share. Typical miss: 12 points.</figcaption></figure>
       <figure><svg id="f3" viewBox="0 0 360 330" role="img" aria-label="Weather-only prediction of female share against the sexed value for eight years"></svg><figcaption><b>Where it struggles.</b> From weather and nesting dates alone it misses a year by 22 points. Guessing the average misses by 27. That is why the tool asks for a thermometer.</figcaption></figure>
     </div>
+    <h3>Does cloth cool sand as much as the model says?</h3>
+    <div class="two trial">
+      <figure><svg id="f4" viewBox="0 0 470 400" role="img" aria-label="Cooling under shade cloth, predicted against measured, in 15 comparisons from three field trials"></svg></figure>
+      <div>
+        <p>The 31 test nests had no cloth, so they say nothing about shade. I ran the model on three published shade trials it had never seen, with no number refitted.</p>
+        <p><b>Costa Rica, 12 comparisons:</b> typical miss 0.11 °C. Those cloths were only 1 m wide, so heat crept in from the sides. Simple geometry says how much.</p>
+        <p><b>Ascension Island, 50% cloth:</b> it says 0.8 °C. The darker beach cooled by 0.9 °C, the pale one by 0.5 °C.</p>
+        <p><b>Queensland, 30% cloth:</b> a clear miss. It says 0.5 °C and the sand cooled by 1.9 °C. That site is a tree-lined dune outside the tropics, and the model also reads its open sand almost 4 °C too cold.</p>
+      </div>
+    </div>
     <h3>Two 2019 hatcheries kept out of the sand fit</h3>
     <table class="check"><thead><tr><th scope="col">Hatchery</th><th scope="col">Measured nest average</th><th scope="col">Model</th></tr></thead>
       <tbody><tr><th scope="row">Rushikulya, 9 nests</th><td>30.5 °C</td><td>30.5 °C</td></tr>
       <tr><th scope="row">Elliot’s Beach, Chennai, 7 nests under cloth</th><td>33.1 °C</td><td>30.4 °C with 50% cloth, 31.9 °C with none</td></tr></tbody></table>
-    <p class="measure">Laying dates weren’t published, so the model averages weekly dates from 15 January to 26 March. The Chennai miss is the most useful result here. Those nests ran 1 to 3 °C hotter than the model expects. That could move the right date from late March to as early as January. The only published Chennai study covers seven nests, so a hatchery should measure its own sand before trusting any fixed date.</p>
+    <p class="measure">Laying dates weren’t published, so the model averages weekly dates from 15 January to 26 March. The Chennai miss is the most useful result here. Those nests ran 1 to 3 °C hotter than the model expects. Weak cloth alone doesn’t explain it: with no cloth at all, the model still averages 1.1 °C too low. Hotter sand or late laying dates could cover the rest, and the study doesn’t give those dates. That could move the right date from late March to as early as January. The only published Chennai study covers seven nests, so a hatchery should measure its own sand before trusting any fixed date.</p>
   </section>
 
   <section id="limits" class="wrap band">
@@ -102,9 +120,9 @@
     <ul class="limits">
       <li>No hatchery has tried these dates yet. This is a model, and hatchery decisions belong to the Forest Department and turtle biologists.</li>
       <li>The sex curve rests on nine yearly averages. The only lab data for Indian olive ridleys covers 31 embryos and turns female at a lower temperature. Using it instead acts like sand 1 to 1.5 °C hotter, so dates move earlier.</li>
-      <li>A thermometer that is off by 0.5 °C moves the date by about two weeks. Check it in melting ice first.</li>
+      <li>A thermometer that is off by 0.5 °C moves the date by about two weeks. Check it in melting ice first. Spots on one beach also differ by about 0.7 °C, which is why the tool asks for three.</li>
       <li>Heat made by the eggs is a published average, not measured in Chennai. “Overheated” means three days in a row at 34 °C or more, and that count is sensitive to it.</li>
-      <li>Cloth is treated as blocking a share of sunlight. Real cloth hung low or closed at the sides can cool less.</li>
+      <li>The cloth part was right in tropical Costa Rica, close on one of two Ascension beaches and wrong in Queensland. No trial has been run in India.</li>
       <li>Nests are assumed to be laid evenly from 1 January to 26 March. Watering, rain on the cloth and sand colour are left out.</li>
     </ul>
   </section>
@@ -116,10 +134,11 @@
       <li>Sexed hatchlings: Shanker and others 2024, <a href="https://dakshin.org/wp-content/uploads/2025/08/Dakshin-Turtle-Report-2024_revised.pdf">Monitoring Sea Turtles in India 2008–2024</a>, Figure 6.</li>
       <li>2019 hatcheries: Pusapati and others 2021, <a href="https://doi.org/10.2744/CCB-1450.1">Chelonian Conservation and Biology 20:60–70</a>.</li>
       <li>Lab sex data: Abreu-Grobois and others 2020, <a href="https://doi.org/10.7717/peerj.8451">PeerJ 8:e8451</a>.</li>
-      <li>Shade and water trials: Hill and others 2015, <a href="https://doi.org/10.1371/journal.pone.0129528">PLoS ONE 10:e0129528</a>; Hewapathiranage and Rajakaruna 2026, <a href="https://www.herpconbio.org/Volume_21/Issue_1/Hewapathiranage_Rajakaruna_2026.pdf">Herpetological Conservation and Biology 21:132–145</a>.</li>
+      <li>Shade trials used as tests: Vindas-Picado and others 2020, <a href="https://doi.org/10.1007/s11027-020-09932-3">Mitigation and Adaptation Strategies for Global Change</a>; Wiggins and others 2023, <a href="https://doi.org/10.1002/wsb.1497">Wildlife Society Bulletin</a>; Wood, Booth and Limpus 2014, <a href="https://doi.org/10.1016/j.jembe.2013.11.005">Journal of Experimental Marine Biology and Ecology 451:105–114</a>.</li>
+      <li>Other shade and water trials: Hill and others 2015, <a href="https://doi.org/10.1371/journal.pone.0129528">PLoS ONE 10:e0129528</a>; Hewapathiranage and Rajakaruna 2026, <a href="https://www.herpconbio.org/Volume_21/Issue_1/Hewapathiranage_Rajakaruna_2026.pdf">Herpetological Conservation and Biology 21:132–145</a>.</li>
       <li>Overheating limit: Maulany, Booth and Baxter 2012, <a href="https://doi.org/10.1643/CH-12-088">Copeia 2012:738–747</a>.</li>
       <li>Heat made by eggs: Gammon and others 2020, <a href="https://doi.org/10.3389/fevo.2020.556379">Frontiers in Ecology and Evolution 8</a>; Morales-Mérida and others 2025, <a href="https://doi.org/10.1002/ece3.71750">Ecology and Evolution</a>.</li>
-      <li>Weather: ERA5 (Copernicus, ECMWF) through <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, sea cell beside each beach, November 2007 to June 2026.</li>
+      <li>Weather: ERA5 (Copernicus, ECMWF) through <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, sea cell beside each beach.</li>
     </ul>
     <p class="measure">Made by Caleb John Daniel Balakumar for BioDiscovery 2026. Claude, an AI assistant, helped find the papers, write the code and draft the text. Everything runs in your browser and nothing you type leaves it.</p>
   </section>
