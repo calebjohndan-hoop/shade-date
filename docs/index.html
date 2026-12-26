@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Shade Date: when to cover a turtle hatchery</title>
+<meta name="description" content="Shade cloth keeps olive ridley eggs from overheating, and it also changes how many hatch male. One thermometer reading tells a hatchery which date to use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3E3BC'/%3E%3Crect width='32' height='9' fill='%232E6B41'/%3E%3Ccircle cx='16' cy='20' r='6' fill='%23B3245C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+<header class="wrap top">
+  <a class="mark" href="#top">Shade Date</a>
+  <nav aria-label="Sections"><a href="#date">Get a date</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="https://github.com/calebjohndan-hoop/shade-date">Code</a></nav>
+</header>
+<main id="top">
+  <section class="wrap intro">
+    <h1>One degree of sand moves the shade date by a month</h1>
+    <p class="lead">Turtle hatcheries in Chennai cover their nests with shade cloth so the eggs don’t overheat. The same cloth decides how many hatchlings are male, because sand temperature sets a turtle’s sex. Drag the cloth, or the nest, and watch the cool sink into the sand.</p>
+  </section>
+
+  <section id="tool" aria-label="Beach cross-section">
+    <div class="beach"><canvas id="beach" role="img" aria-label="Cross-section of beach sand from January to June, coloured by temperature, with one nest and the shade cloth"></canvas></div>
+    <div class="wrap controls">
+      <div class="field"><label for="lay">Eggs laid <output id="layOut"></output></label><input id="lay" type="range" min="0" max="90" value="31"></div>
+      <div class="field"><label for="up">Cloth goes up <output id="upOut"></output></label><input id="up" type="range" min="0" max="120" value="45"></div>
+      <fieldset class="field pick"><legend>Sunlight the cloth blocks</legend>
+        <label><input type="radio" name="shade" value="0"><span>No cloth</span></label><label><input type="radio" name="shade" value="0.3"><span>30%</span></label><label><input type="radio" name="shade" value="0.5" checked><span>50%</span></label><label><input type="radio" name="shade" value="0.7"><span>70%</span></label></fieldset>
+      <div class="field"><label for="off">Sand compared with the model <output id="offOut"></output></label><input id="off" type="range" min="-1" max="3" step="0.1" value="0"></div>
+    </div>
+    <div class="wrap result" aria-live="polite">
+      <p id="say" class="say"></p>
+      <div id="brood" class="brood" aria-hidden="true"></div>
+      <p id="heat" class="heat"></p>
+    </div>
+  </section>
+
+  <section id="date" class="wrap band">
+    <h2>Get a date for your hatchery</h2>
+    <p>Bury a thermometer at nest depth in plain sand, away from eggs. Read it at about the same time for a few days and enter the average.</p>
+    <div class="two">
+      <form id="probe" class="form">
+        <div class="row"><label for="temp">Sand temperature (°C)</label><input id="temp" type="number" inputmode="decimal" min="20" max="42" step="0.1" value="30.0"></div>
+        <div class="row"><label for="depth">Depth (cm)</label><input id="depth" type="number" inputmode="numeric" min="20" max="80" step="1" value="45"></div>
+        <div class="row"><label for="when">Date read</label><input id="when" type="date" min="2027-01-01" max="2027-05-31" value="2027-02-15"></div>
+        <div class="row"><label for="under">Cloth above it for the last 2 weeks</label><select id="under"><option value="0">No</option><option value="0.3">Yes, 30%</option><option value="0.5">Yes, 50%</option><option value="0.7">Yes, 70%</option></select></div>
+        <div class="row"><label for="cloth">Cloth you will use</label><select id="cloth"><option value="0.3">Blocks 30%</option><option value="0.5">Blocks 50%</option><option value="0.7" selected>Blocks 70%</option></select></div>
+        <div class="row"><label for="goal">Female share to aim for <output id="goalOut">71%</output></label><input id="goal" type="range" min="40" max="90" value="71"></div>
+        <p class="note">71% is the average of nine years of sexed wild hatchlings at Rushikulya, Odisha. Nobody knows the ideal share, so choose this with a turtle biologist.</p>
+      </form>
+      <div class="answer" id="card">
+        <p id="gap" class="gap"></p>
+        <p id="big" class="big"></p>
+        <p id="ta" class="ta" lang="ta"></p>
+        <p id="rule"></p>
+        <table id="cmp"><caption>Average over 19 past Chennai seasons, nests laid 1 January to 26 March</caption><thead><tr><th scope="col">Plan</th><th scope="col">Female</th><th scope="col">Nests overheated</th></tr></thead><tbody></tbody></table>
+        <button id="print" type="button">Print this plan</button>
+      </div>
+    </div>
+    <figure class="wide"><svg id="slide" viewBox="0 0 760 330" role="img" aria-label="Shade-up date that gives 71 percent female, against how much hotter the sand runs than the model"></svg>
+      <figcaption>The date that lands on 71% female. Each extra degree brings it forward by 31 to 42 days, depending on the cloth.</figcaption></figure>
+  </section>
+
+  <section class="wrap band" id="why">
+    <h2>Why the date matters</h2>
+    <div class="cols">
+      <p>An olive ridley’s sex is not in its genes. It is set by the nest’s temperature in the middle third of incubation, roughly days 20 to 40 in Chennai. Around 30 °C gives a mix. Hotter gives females, cooler gives males.</p>
+      <p>Cloth put up before day 20 cools the nest while sex is being set, so it makes more males. Cloth put up after day 40 cools the nest just as well for the hottest last weeks, when the eggs also heat themselves, and leaves the sex alone.</p>
+      <p>If the sand behaves like Odisha’s, moving 50% cloth from 15 February to 15 March takes the season from 46% to 63% female, and overheated nests only go from 6% to 9%. With no cloth, 67% overheat.</p>
+    </div>
+  </section>
+
+  <section id="evidence" class="wrap band">
+    <h2>What the model was tested against</h2>
+    <div class="figs">
+      <figure><svg id="f1" viewBox="0 0 360 330" role="img" aria-label="Measured against predicted nest temperature for 31 nests"></svg><figcaption><b>31 logged nests, Rushikulya, 2008 to 2016.</b> Each dot was predicted with its own year left out. Typical miss: 0.9 °C.</figcaption></figure>
+      <figure><svg id="f2" viewBox="0 0 360 330" role="img" aria-label="Share of females against nest temperature for nine years"></svg><figcaption><b>Nine years of sexed hatchlings, same beach.</b> The curve turns nest temperature into female share. Typical miss: 12 points.</figcaption></figure>
+      <figure><svg id="f3" viewBox="0 0 360 330" role="img" aria-label="Weather-only prediction of female share against the sexed value for eight years"></svg><figcaption><b>Where it struggles.</b> From weather and nesting dates alone it misses a year by 22 points. Guessing the average misses by 27. That is why the tool asks for a thermometer.</figcaption></figure>
+    </div>
+    <h3>Two hatcheries it had never seen, 2019</h3>
+    <table class="check"><thead><tr><th scope="col">Hatchery</th><th scope="col">Measured nest average</th><th scope="col">Model</th></tr></thead>
+      <tbody><tr><th scope="row">Rushikulya, 9 nests</th><td>30.5 °C</td><td>30.5 °C</td></tr>
+      <tr><th scope="row">Elliot’s Beach, Chennai, 7 nests under cloth</th><td>33.1 °C</td><td>30.4 °C with 50% cloth, 31.9 °C with none</td></tr></tbody></table>
+    <p class="measure">The Chennai miss is the most useful result here. Those nests ran 1 to 3 °C hotter than the model expects. That could move the right date from late March to as early as January. The only published Chennai study covers seven nests, so a hatchery should measure its own sand before trusting any fixed date.</p>
+  </section>
+
+  <section id="limits" class="wrap band">
+    <h2>What this can’t tell you</h2>
+    <ul class="limits">
+      <li>No hatchery has tried these dates yet. This is a model, and hatchery decisions belong to the Forest Department and turtle biologists.</li>
+      <li>The sex curve rests on nine yearly averages. The only lab data for Indian olive ridleys covers 31 embryos and turns female at a lower temperature. Using it instead acts like sand 1 to 1.5 °C hotter, so dates move earlier.</li>
+      <li>A thermometer that is off by 0.5 °C moves the date by about two weeks. Check it in melting ice first.</li>
+      <li>Heat made by the eggs is a published average, not measured in Chennai. “Overheated” means three days in a row at 34 °C or more, and that count is sensitive to it.</li>
+      <li>Cloth is treated as blocking a share of sunlight. Real cloth hung low or closed at the sides can cool less.</li>
+      <li>Nests are assumed to be laid evenly from 1 January to 26 March. Watering, rain on the cloth and sand colour are left out.</li>
+    </ul>
+  </section>
+
+  <section class="wrap band" id="sources">
+    <h2>Sources</h2>
+    <ul class="src">
+      <li>Nest temperatures and hatching: Chandarana, Manoharakrishnan and Shanker 2017, <a href="https://www.dakshin.org/wp-content/uploads/2018/11/Chandarana-Manoharakrishnan-Shanker_2017_Long-term-Monitoring-and-Community-based-Conservation-of-Olive-Ridley-Turtles-in-Odisha.pdf">Tables 4 and 5</a>.</li>
+      <li>Sexed hatchlings: Shanker and others 2024, <a href="https://dakshin.org/wp-content/uploads/2025/08/Dakshin-Turtle-Report-2024_revised.pdf">Monitoring Sea Turtles in India 2008–2024</a>, Figure 6.</li>
+      <li>2019 hatcheries: Pusapati and others 2021, <a href="https://doi.org/10.2744/CCB-1450.1">Chelonian Conservation and Biology 20:60–70</a>.</li>
+      <li>Lab sex data: Abreu-Grobois and others 2020, <a href="https://doi.org/10.7717/peerj.8451">PeerJ 8:e8451</a>.</li>
+      <li>Shade and water trials: Hill and others 2015, <a href="https://doi.org/10.1371/journal.pone.0129528">PLoS ONE 10:e0129528</a>; Hewapathiranage and Rajakaruna 2026, <a href="https://www.herpconbio.org/Volume_21/Issue_1/Hewapathiranage_Rajakaruna_2026.pdf">Herpetological Conservation and Biology 21:132–145</a>.</li>
+      <li>Overheating limit: Maulany, Booth and Baxter 2012, <a href="https://doi.org/10.1643/CH-12-088">Copeia 2012:738–747</a>.</li>
+      <li>Heat made by eggs: Gammon and others 2020, <a href="https://doi.org/10.3389/fevo.2020.556379">Frontiers in Ecology and Evolution 8</a>; Morales-Mérida and others 2025, <a href="https://doi.org/10.1002/ece3.71750">Ecology and Evolution</a>.</li>
+      <li>Weather: ERA5 (Copernicus, ECMWF) through <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, sea cell beside each beach, November 2007 to June 2026.</li>
+    </ul>
+    <p class="measure">Made by Caleb John Daniel Balakumar for BioDiscovery 2026. Claude, an AI assistant, helped find the papers, write the code and draft the text. Everything runs in your browser and nothing you type leaves it.</p>
+  </section>
+</main>
+<script src="model.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
