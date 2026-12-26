@@ -1,6 +1,7 @@
-import datetime as dt, sys
+import datetime as dt, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "model"))
+import cloth_test as C
 import ridley as R
 
 W = R.load_weather("chennai"); S = R.season(W, 2020)
@@ -34,3 +35,13 @@ def test_hotter_nest_hatches_sooner_and_more_female():
 def test_nests_finish_before_the_data_ends():
     for y in range(2008, 2027):
         assert R.nest(R.sand(R.season(W, y), shade=.7), dt.date(y, 4, 1))["done"]
+
+def test_small_cloth_cools_less_than_big_cloth():
+    assert abs(C.cover(1, 1, .45) - .373) < .001 and C.cover(200, 200, .45) > .99
+    assert C.cover(1, 1, .75) < C.cover(1, 1, .45) < C.cover(8, 8, .45)
+
+def test_cloth_matches_costa_rica_trial():
+    o = json.loads((R.DATA.parent / "results/results.json").read_text())
+    p = dict(R.P, **{k: tuple(v) if isinstance(v, list) else v for k, v in o["params"].items()})
+    e = [t["predicted"] - t["measured"] for t in C.trials(p) if t["site"] == "playa_grande"]
+    assert len(e) == 12 and C.rmse(e) < .15
