@@ -82,13 +82,47 @@ Half the seasons and laying weeks, 50% cloth. The fitted number is refitted each
 
 What holds in every row: cloth from mid-February removes 17 to 27 points of females, waiting gives most of them back, and waiting costs little extra overheating. What moves: the overheated count, with egg heat, and the female share, with the sex curve.
 
-## 8. How strong is the cloth effect?
+## 8. Testing the cloth
 
-In the model, 50% cloth cools a Chennai nest by 1.4 to 2.0 °C and 70% cloth by 2.0 to 2.7 °C. Field trials at about 45 cm: 2.2 to 3.0 °C under a shade structure in Costa Rica (Hill and others 2015), and 2.2 °C overall under a tree giving about 70% shade in Sri Lanka (Hewapathiranage and Rajakaruna 2026). Other trials found less than 1 °C, for example 0.6 °C with sheets and palm leaves (Esteban and others 2018). The tool is most likely to overstate cooling where cloth hangs low.
+The 31 nests had no cloth, so they can't test shade. `model/cloth_test.py` runs the model on three published trials with every constant frozen.
+
+A small cloth cools less than a big one, because heat creeps in from the sides. For steady heat flow in deep sand, the share of the cooling that reaches depth *d* is the solid angle of the shaded patch divided by 2π. Nothing is fitted. At 45 cm a 1 m square gives 37%.
+
+| Trial | Cloth | Depth | Predicted | Measured |
+|---|---|---|---|---|
+| Playa Grande, Costa Rica, 2017/18 ([Vindas-Picado 2020](https://doi.org/10.1007/s11027-020-09932-3)) | 50 / 80 / 90%, 1 × 1 m | 45 cm | 0.41 / 0.66 / 0.74 °C | 0.7 / 0.7 / 0.8 °C |
+| | | 75 cm | 0.19 / 0.31 / 0.34 | 0.2 / 0.4 / 0.4 |
+| Playa Grande 2018/19 | same | 45 cm | 0.51 / 0.82 / 0.93 | 0.5 / 0.7 / 0.8 |
+| | | 75 cm | 0.24 / 0.38 / 0.43 | 0.2 / 0.3 / 0.4 |
+| Ascension Island 2022 ([Wiggins 2023](https://doi.org/10.1002/wsb.1497)) | about 50%, 7 × 8 m | 75 cm | 0.83 | 0.9 dark sand, 0.5 pale sand |
+| Mon Repos, Queensland, 2009/10 ([Wood 2014](https://doi.org/10.1016/j.jembe.2013.11.005)) | 30%, 7.5 × 4.5 m | 50 cm | 0.45 | 1.9 |
+
+Root mean square miss: 0.11 °C in Costa Rica, 0.13 °C with Ascension, 0.40 °C for all 15. The 12 Costa Rica comparisons share two seasons of weather and one open-sand control, so they are not 12 independent tests.
+
+Mon Repos is a clear miss. The model also reads open sand there almost 4 °C too cold (26.5 against 30.2 °C). It is a tree-lined dune outside the tropics, so the tool shouldn't be used at sites like it without a trial.
+
+A larger effect was reported by Hill and others (2015): 2.2 to 3.0 °C at about 45 cm in Costa Rica. It isn't scored because the shade rating and dates needed to run the model weren't found. In the model, 50% cloth over a whole Chennai hatchery cools a nest by 1.4 to 2.0 °C and 70% cloth by 2.0 to 2.7 °C.
+
+**Edges.** The same geometry says a nest right under the edge of a large cloth gets 50% of the cooling, 0.5 m inside gets 77%, 1 m gets 87% and 2 m gets 93%.
+
+**Chennai 2019.** The seven nests averaged 33.1 °C under cloth. The model gives 31.9 °C with no cloth at all. So weak cloth alone leaves 1.1 °C unexplained on average. Hotter sand could cover that. So could late laying: with no cloth, single laying weeks run from 29.9 to 33.5 °C. The study doesn't give laying dates, so the causes can't be separated.
+
+### How many thermometers?
+
+I used the 31 nests as stand-ins for thermometers. The average gap of a few nests corrects the others laid that year.
+
+| Nests averaged | Miss before | Miss after |
+|---|---|---|
+| 1 | 0.89 °C | 0.94 °C |
+| 2 | 0.85 | 0.77 |
+| 3 | 0.81 | 0.68 |
+| 4 | 0.80 | 0.65 |
+
+Nests in one year scatter by 0.69 °C, so the average of *n* spots carries about 0.69/√n °C of doubt. The tool shows the dates at plus and minus that much. It is one standard error, not a 95% range, and doesn't include error in the model itself.
 
 ## 9. Order of work
 
-The model choices above were made while looking at the 31 nests and the nine sexed years. The two 2019 hatcheries were compared after the main model was set, using weekly laying dates from 15 January to 26 March because the real ones weren't published. Their site averages do appear in the incubation-time fit (section 3), but not in the sand fit. They were the last check, and nothing was changed afterwards to improve them. The Chennai result was poor and is reported as it came out. The plan table and the "one degree, one month" result came after that, because of it.
+The model choices above were made while looking at the 31 nests and the nine sexed years. The two 2019 hatcheries were compared after the main model was set, using weekly laying dates from 15 January to 26 March because the real ones weren't published. Their site averages do appear in the incubation-time fit (section 3), but not in the sand fit. They were the last check, and nothing was changed afterwards to improve them. The Chennai result was poor and is reported as it came out. The cloth trials and the thermometer test in section 8 came last, after the project was first published, and no constant was changed because of them. The patch-size formula was added for them. The plan table and the "one degree, one month" result came after that, because of it.
 
 ## References
 
@@ -102,3 +136,6 @@ The model choices above were made while looking at the 31 nests and the nine sex
 - Morales-Mérida and others 2025. Ecology and Evolution. https://doi.org/10.1002/ece3.71750
 - Pusapati C and others 2021. Chelonian Conservation and Biology 20:60–70. https://doi.org/10.2744/CCB-1450.1
 - Shanker K and others 2024. Monitoring Sea Turtles in India, 2008–2024. Dakshin Foundation.
+- Vindas-Picado and others 2020. Mitigation and Adaptation Strategies for Global Change. https://doi.org/10.1007/s11027-020-09932-3
+- Wiggins and others 2023. Wildlife Society Bulletin. https://doi.org/10.1002/wsb.1497
+- Wood A, Booth DT, Limpus CJ 2014. Journal of Experimental Marine Biology and Ecology 451:105–114. https://doi.org/10.1016/j.jembe.2013.11.005
