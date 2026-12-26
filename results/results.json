@@ -1291,5 +1291,194 @@
   "pivot": 29.990952174288097,
   "slope": 1.3098938748707676,
   "offset": 0.0
+ },
+ "cloth_trials": {
+  "rows": [
+   {
+    "site": "playa_grande",
+    "season": "2017/18",
+    "blocked": 0.5,
+    "depth": 0.45,
+    "measured": 0.7,
+    "predicted": 0.413,
+    "full_cover": 1.109,
+    "size_factor": 0.373
+   },
+   {
+    "site": "playa_grande",
+    "season": "2017/18",
+    "blocked": 0.8,
+    "depth": 0.45,
+    "measured": 0.7,
+    "predicted": 0.661,
+    "full_cover": 1.775,
+    "size_factor": 0.373
+   },
+   {
+    "site": "playa_grande",
+    "season": "2017/18",
+    "blocked": 0.9,
+    "depth": 0.45,
+    "measured": 0.8,
+    "predicted": 0.744,
+    "full_cover": 1.997,
+    "size_factor": 0.373
+   },
+   {
+    "site": "playa_grande",
+    "season": "2017/18",
+    "blocked": 0.5,
+    "depth": 0.75,
+    "measured": 0.2,
+    "predicted": 0.19,
+    "full_cover": 0.956,
+    "size_factor": 0.199
+   },
+   {
+    "site": "playa_grande",
+    "season": "2017/18",
+    "blocked": 0.8,
+    "depth": 0.75,
+    "measured": 0.4,
+    "predicted": 0.305,
+    "full_cover": 1.53,
+    "size_factor": 0.199
+   },
+   {
+    "site": "playa_grande",
+    "season": "2017/18",
+    "blocked": 0.9,
+    "depth": 0.75,
+    "measured": 0.4,
+    "predicted": 0.343,
+    "full_cover": 1.721,
+    "size_factor": 0.199
+   },
+   {
+    "site": "playa_grande",
+    "season": "2018/19",
+    "blocked": 0.5,
+    "depth": 0.45,
+    "measured": 0.5,
+    "predicted": 0.514,
+    "full_cover": 1.38,
+    "size_factor": 0.373
+   },
+   {
+    "site": "playa_grande",
+    "season": "2018/19",
+    "blocked": 0.8,
+    "depth": 0.45,
+    "measured": 0.7,
+    "predicted": 0.823,
+    "full_cover": 2.209,
+    "size_factor": 0.373
+   },
+   {
+    "site": "playa_grande",
+    "season": "2018/19",
+    "blocked": 0.9,
+    "depth": 0.45,
+    "measured": 0.8,
+    "predicted": 0.926,
+    "full_cover": 2.485,
+    "size_factor": 0.373
+   },
+   {
+    "site": "playa_grande",
+    "season": "2018/19",
+    "blocked": 0.5,
+    "depth": 0.75,
+    "measured": 0.2,
+    "predicted": 0.24,
+    "full_cover": 1.205,
+    "size_factor": 0.199
+   },
+   {
+    "site": "playa_grande",
+    "season": "2018/19",
+    "blocked": 0.8,
+    "depth": 0.75,
+    "measured": 0.3,
+    "predicted": 0.384,
+    "full_cover": 1.928,
+    "size_factor": 0.199
+   },
+   {
+    "site": "playa_grande",
+    "season": "2018/19",
+    "blocked": 0.9,
+    "depth": 0.75,
+    "measured": 0.4,
+    "predicted": 0.432,
+    "full_cover": 2.169,
+    "size_factor": 0.199
+   },
+   {
+    "site": "ascension",
+    "season": "2022",
+    "blocked": 0.5,
+    "depth": 0.75,
+    "measured": 0.5,
+    "predicted": 0.832,
+    "full_cover": 1.066,
+    "size_factor": 0.781
+   },
+   {
+    "site": "ascension",
+    "season": "2022",
+    "blocked": 0.5,
+    "depth": 0.75,
+    "measured": 0.9,
+    "predicted": 0.832,
+    "full_cover": 1.066,
+    "size_factor": 0.781
+   },
+   {
+    "site": "mon_repos",
+    "season": "2009/10",
+    "blocked": 0.3,
+    "depth": 0.5,
+    "measured": 1.9,
+    "predicted": 0.455,
+    "full_cover": 0.543,
+    "size_factor": 0.838
+   }
+  ],
+  "rmse_all": 0.39523444519255485,
+  "rmse_costa_rica": 0.10812068873871149,
+  "rmse_costa_rica_ascension": 0.1349944443301279,
+  "bias_costa_rica": -0.010416666666666666,
+  "edge": {
+   "0": 0.5,
+   "0.5": 0.7667377083565741,
+   "1": 0.8654014149002547,
+   "2": 0.9295534250454455
+  }
+ },
+ "thermometer_spots": {
+  "scatter_within_year": 0.6851893677641018,
+  "by_spots": [
+   {
+    "spots": 1,
+    "uncorrected": 0.8860471462933251,
+    "corrected": 0.9425449109145455
+   },
+   {
+    "spots": 2,
+    "uncorrected": 0.8531817201622686,
+    "corrected": 0.7663596693832097
+   },
+   {
+    "spots": 3,
+    "uncorrected": 0.812912288558175,
+    "corrected": 0.6761159043014612
+   },
+   {
+    "spots": 4,
+    "uncorrected": 0.8003540883050875,
+    "corrected": 0.648729527615323
+   }
+  ]
  }
 }
