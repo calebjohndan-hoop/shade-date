@@ -96,7 +96,7 @@ No keys, no accounts and no build step.
 - Lab data for Indian olive ridleys (31 embryos) turns female at a lower temperature than the field curve. Using it acts like sand 1 to 1.5 °C hotter, so dates move earlier.
 - A thermometer that is off by 0.5 °C moves the date by about two weeks.
 - The overheated count depends on how much heat the eggs make, which nobody has measured in Chennai.
-- The cloth part was right in tropical Costa Rica, close on one of two Ascension beaches and wrong in Queensland. No trial has been run in India.
+- The cloth part was right in tropical Costa Rica, close on one of two Ascension beaches and wrong in Queensland. I found no trial from India.
 - Spots on one beach differ by about 0.7 °C, so the tool gives a range of dates as well as one date.
 
 ## Built for BioDiscovery 2026
