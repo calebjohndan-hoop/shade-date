@@ -88,7 +88,7 @@ In the model, 50% cloth cools a Chennai nest by 1.4 to 2.0 °C and 70% cloth by 
 
 ## 9. Order of work
 
-The model choices above were made while looking at the 31 nests and the nine sexed years. The two 2019 hatcheries were compared after the main model was set, and nothing was changed afterwards to improve them. The Chennai result was poor and is reported as it came out. The plan table and the "one degree, one month" result came after that, because of it.
+The model choices above were made while looking at the 31 nests and the nine sexed years. The two 2019 hatcheries were compared after the main model was set, using weekly laying dates from 15 January to 26 March because the real ones weren't published. Their site averages do appear in the incubation-time fit (section 3), but not in the sand fit. They were the last check, and nothing was changed afterwards to improve them. The Chennai result was poor and is reported as it came out. The plan table and the "one degree, one month" result came after that, because of it.
 
 ## References
 

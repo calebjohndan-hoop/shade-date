@@ -4,7 +4,7 @@
 
 Live tool: https://calebjohndan-hoop.github.io/shade-date/
 
-![The tool: a cross-section of beach sand from January to May, with one nest and the shade cloth](images/tool.png)
+![Dragging the cloth: the sand cools under it and the share of females changes](images/demo.gif)
 
 ## The problem
 
@@ -43,12 +43,14 @@ The page runs the whole model in the browser, about 0.4 ms per season. `model/ri
 | Test | Result |
 |---|---|
 | 31 nest temperatures, each year predicted without its own data | misses by 0.90 °C. A plain calendar trend misses by 0.88 °C |
-| Rushikulya hatchery 2019, not used in fitting | 30.5 °C measured, 30.5 °C predicted |
-| Elliot's Beach, Chennai 2019, not used in fitting | 33.1 °C measured under cloth, 30.4 °C predicted with 50% cloth, 31.9 °C with none |
+| Rushikulya hatchery 2019, kept out of the sand fit | 30.5 °C measured, 30.5 °C predicted |
+| Elliot's Beach, Chennai 2019, kept out of the sand fit | 33.1 °C measured under cloth, 30.4 °C predicted with 50% cloth, 31.9 °C with none |
 | Sex curve on its nine years | misses by 12 points |
 | Sex ratio from weather and nesting dates alone, 8 years | misses by 22 points. Guessing the average misses by 27 |
 
-So on an open beach in Odisha the physics is no better than a calendar. It is needed because a calendar can't say what cloth does or use a thermometer reading.
+The 2019 laying dates weren't published, so those two predictions average weekly dates from 15 January to 26 March.
+
+On an open beach in Odisha the physics is no better than a calendar. It is needed because a calendar can't say what cloth does or use a thermometer reading.
 
 ## Run it
 
